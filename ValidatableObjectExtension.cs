@@ -1,32 +1,33 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace EcoSQL.Request;
-
-/// <summary>Provides extension methods for validating objects that implement <see cref="IValidatableObject"/>.</summary>
-public static class ValidatableObjectExtension
+namespace EcoSQL.Request
 {
-    /// <summary>Validates the object and optionally sets a message in the provided <see cref="IMessageUnit"/>.</summary>
-    /// <param name="validatableObject">The object to validate.</param>
-    /// <param name="messageUnit">The message unit to set the validation message in.</param>
-    /// <returns>True if the object is valid; otherwise, false.</returns>
-    public static bool IsValid(
-        this IValidatableObject validatableObject,
-        IMessageUnit? messageUnit = null)
+    /// <summary>Provides extension methods for validating objects that implement <see cref="IValidatableObject"/>.</summary>
+    public static class ValidatableObjectExtension
     {
-        IEnumerable<ValidationResult> errors =
-            validatableObject.Validate(new ValidationContext(validatableObject));
-
-        if (errors.Any())
+        /// <summary>Validates the object and optionally sets a message in the provided <see cref="IMessageUnit"/>.</summary>
+        /// <param name="validatableObject">The object to validate.</param>
+        /// <param name="messageUnit">The message unit to set the validation message in.</param>
+        /// <returns>True if the object is valid; otherwise, false.</returns>
+        public static bool IsValid(
+            this IValidatableObject validatableObject,
+            IMessageUnit? messageUnit = null)
         {
-            foreach (var error in errors)
+            IEnumerable<ValidationResult> errors =
+                validatableObject.Validate(new ValidationContext(validatableObject));
+    
+            if (errors.Any())
             {
-                if (messageUnit != null)
-                    messageUnit?.Message = error.ErrorMessage;
+                foreach (var error in errors)
+                {
+                    if (messageUnit != null)
+                        messageUnit?.Message = error.ErrorMessage;
+                }
+    
+                return false;
             }
-
-            return false;
+    
+            return true;
         }
-
-        return true;
     }
 }
