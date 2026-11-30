@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System;
+using System.Text;
 
 namespace EcoSQL.Request
 {
@@ -10,7 +11,7 @@ namespace EcoSQL.Request
         /// <returns>The full message of the exception.</returns>
         public static string GetExceptionFullMessage(this Exception exception)
         {
-            if (exception.InnerException == null)
+            if (exception.InnerException is null)
             {
                 return exception.Message;
             }
@@ -18,7 +19,7 @@ namespace EcoSQL.Request
             var fullMessageBuilder = new StringBuilder(exception.Message);
             Exception? innerEx = exception.InnerException;
 
-            while (innerEx != null)
+            while (!(innerEx is null))
             {
                 fullMessageBuilder.Append($"{Environment.NewLine}\t{innerEx.Message}");
                 innerEx = innerEx.InnerException;

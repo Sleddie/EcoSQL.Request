@@ -1,13 +1,14 @@
 ﻿using System.Data;
 using System.Data.Common;
+using System.Threading;
+using System.Threading.Tasks;
 
-namespace EcoSQL.Request;
-
-public static partial class Select
+namespace EcoSQL.Request
 {
-    extension(DbProviderFactory dbProviderFactory)
+    public static partial class Select
     {
         /// <summary>Selects a data table from the database.</summary>
+        /// <param name="dbProviderFactory">The database provider factory.</param>
         /// <param name="connectionString">Connection string.</param>
         /// <param name="queryText">SQL query text.</param>
         /// <param name="resultTableInfoUnit">Query execution information unit.</param>
@@ -15,7 +16,8 @@ public static partial class Select
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <param name="queryAdditionalInfo">Additional query information.</param>
         /// <returns>True if the data table was obtained successfully</returns>
-        public bool SelectDataTable(
+        public static bool SelectDataTable(
+            this DbProviderFactory dbProviderFactory,
             string connectionString,
             string queryText,
             ResultTableUnit resultTableInfoUnit,
@@ -34,12 +36,14 @@ public static partial class Select
         }
 
         /// <summary>Selects a data table from the database.</summary>
+        /// <param name="dbProviderFactory">The database provider factory.</param>
         /// <param name="connectionString">Connection string.</param>
         /// <param name="queryInfo">Query information.</param>
         /// <param name="resultTableInfoUnit">Query execution information unit.</param>
         /// <param name="queryAdditionalInfo">Additional query information.</param>
         /// <returns>True if the data table was obtained successfully.</returns>
-        public bool SelectDataTable(
+        public static bool SelectDataTable(
+            this DbProviderFactory dbProviderFactory,
             string connectionString,
             QueryInfo queryInfo,
             ResultTableUnit resultTableInfoUnit,
@@ -58,6 +62,7 @@ public static partial class Select
         }
 
         /// <summary>Asynchronously selects a data table from the database.</summary>
+        /// <param name="dbProviderFactory">The database provider factory.</param>
         /// <param name="connectionString">Connection string.</param>
         /// <param name="queryText">SQL query text.</param>
         /// <param name="resultTableInfoUnit">Query execution information unit.</param>
@@ -65,7 +70,8 @@ public static partial class Select
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <param name="queryAdditionalInfo">Additional query information.</param>
         /// <returns>True if the data table was obtained successfully.</returns>
-        public async Task<bool> SelectDataTableAsync(
+        public static async Task<bool> SelectDataTableAsync(
+            this DbProviderFactory dbProviderFactory,
             string connectionString,
             string queryText,
             ResultTableUnit resultTableInfoUnit,
@@ -84,12 +90,14 @@ public static partial class Select
         }
 
         /// <summary>Asynchronously selects a data table from the database.</summary>
+        /// <param name="dbProviderFactory">The database provider factory.</param>
         /// <param name="connectionString">Connection string.</param>
         /// <param name="queryInfo">Query information.</param>
         /// <param name="resultTableInfoUnit">Query execution information unit.</param>
         /// <param name="queryAdditionalInfo">Additional query information.</param>
         /// <returns>True if the data table was obtained successfully.</returns>
-        public async Task<bool> SelectDataTableAsync(
+        public static async Task<bool> SelectDataTableAsync(
+            this DbProviderFactory dbProviderFactory,
             string connectionString,
             QueryInfo queryInfo,
             ResultTableUnit resultTableInfoUnit,
@@ -110,12 +118,14 @@ public static partial class Select
         /// <summary>Queries a data table from the database.</summary>
         /// <remarks>This method can be used as a <see cref="QueryData{T}"/> delegate
         /// with a <see cref="DataTable"/> return type.</remarks>
+        /// <param name="dbProviderFactory">The database provider factory.</param>
         /// <param name="connectionString">Connection string.</param>
         /// <param name="queryText">SQL query text.</param>
         /// <param name="commandTimeout">Command timeout.</param>
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <returns>The queried data table, or null if the operation failed.</returns>
-        public DataTable? QueryDataTable(
+        public static DataTable? QueryDataTable(
+            this DbProviderFactory dbProviderFactory,
             string connectionString,
             string queryText,
             int commandTimeout,
@@ -135,7 +145,7 @@ public static partial class Select
             dataAdapter.SelectCommand = queryCommand;
             cancellationToken.ThrowIfCancellationRequested();
 
-            DataTable resultTable = new();
+            var resultTable = new DataTable();
             dataAdapter.Fill(resultTable);
             return resultTable;
         }
@@ -143,12 +153,14 @@ public static partial class Select
         /// <summary>Asynchronously queries a data table from the database.</summary>
         /// <remarks>This method can be used as a <see cref="QueryDataAsync{T}"/> delegate
         /// with a <see cref="DataTable"/> return type.</remarks>
+        /// <param name="dbProviderFactory">The database provider factory.</param>
         /// <param name="connectionString">Connection string.</param>
         /// <param name="queryText">SQL query text.</param>
         /// <param name="commandTimeout">Command timeout.</param>
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <returns>The queried data table, or null if the operation failed.</returns>
-        public async Task<DataTable?> QueryDataTableAsync(
+        public static async Task<DataTable?> QueryDataTableAsync(
+            this DbProviderFactory dbProviderFactory,
             string connectionString,
             string queryText,
             int commandTimeout,
@@ -171,7 +183,7 @@ public static partial class Select
                 await connection.OpenAsync(cancellationToken);
                 await using DbDataReader reader =
                     await queryCommand.ExecuteReaderAsync(cancellationToken);
-                DataTable resultTable = new();
+                var resultTable = new DataTable();
                 resultTable.Load(reader);
                 return resultTable;
             }

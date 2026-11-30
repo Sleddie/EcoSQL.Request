@@ -1,4 +1,7 @@
-﻿using System.Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
 
 namespace EcoSQL.Request
 {
@@ -10,7 +13,13 @@ namespace EcoSQL.Request
         /// <summary>Gets or sets the result item collection of the operation.</summary>
         public override ICollection<TItem>? Result
         {
-            get => base.Result?.ToList();
+            get
+            {
+                if (base.Result is null)
+                    return null;
+
+                return base.Result.ToList();
+            }
             set => base.Result = value;
         }
     

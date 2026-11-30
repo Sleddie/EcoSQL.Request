@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
 
 namespace EcoSQL.Request
 {
@@ -20,8 +22,8 @@ namespace EcoSQL.Request
             {
                 foreach (var error in errors)
                 {
-                    if (messageUnit != null)
-                        messageUnit?.Message = error.ErrorMessage;
+                    if (!(messageUnit is null))
+                        messageUnit.Message = error.ErrorMessage;
                 }
     
                 return false;
