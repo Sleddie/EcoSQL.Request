@@ -13,6 +13,7 @@
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/Sleddie/EcoSQL.Request</PackageProjectUrl>
     <PackageReleaseNotes># v2.0
+.NET Standard 2.1 compatibility.
 Collection selection methods removed to [EcoSQL.Request.Item].
 No [Dapper] dependency.</PackageReleaseNotes>
     <PackageTags>sql;query;async;table</PackageTags>
