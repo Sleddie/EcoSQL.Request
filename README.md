@@ -5,6 +5,6 @@ Contains:
 - DbProviderFactory extension methods to query `DataTable`.
 
 ### Supported platforms:
-- .NET 10.0
+- .NET Standard 2.1
 
 Licensed under the MIT License. See [LICENSE.md] for details.
