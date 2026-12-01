@@ -16,6 +16,7 @@
 Collection selection methods removed to [EcoSQL.Request.Item].
 No [Dapper] dependency.</PackageReleaseNotes>
     <PackageTags>sql;query;async;table</PackageTags>
+    <PackageId>$(AssemblyName).NET10</PackageId>
   </PropertyGroup>
 
   <ItemGroup>
