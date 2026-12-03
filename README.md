@@ -5,17 +5,17 @@ Contains:
 - DbProviderFactory extension methods to query `DataTable`.
 
 ---
-### Supported platforms:
+### Target frameworks:
 - .NET Standard 2.1;
 - .NET Core 3.0;
 - .NET 5.0.
 
 ### Dependencies
-| Package | Version | Applicable target framework identifier |
+| Package | Version | Applicable target frameworks |
 |---|---:|---|
-| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NETStandard` |
+| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/5.0.0) | 5.0.0 | `.NET Standard`\* |
 
-For .NET Core 3.0 and later, this dependency is not required.
+\* The package is required for .NET Standard and not required for .NET Core 3.0 and later.
 
 ---
 ### License
