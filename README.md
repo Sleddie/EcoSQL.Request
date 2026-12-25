@@ -1,4 +1,6 @@
-### The project has been changed the name. See [Sleddie/CodaQue.Request](https://github.com/Sleddie/CodaQue.Request).
+> [!WARNING]
+> The project has been renamed to [Sleddie/CodaQue.Request](https://github.com/Sleddie/CodaQue.Request).
+> This repository will no longer receive updates.
 
 # EcoSQL.Request
 
